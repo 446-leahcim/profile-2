@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: blue;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* h1{
+    color: rgb(56, 53, 66);
+} */
+
+.card-container{
+    width: 340px;
+    height: 420px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style:preserve-3d;
+    transition: transform 0.7s;
+}
+.card-face{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+.card-front{
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 20px 60px purple;
+}
+.card-front h2{
+    font-size: 26;
+    margin-bottom: 15px;
+}
+
+.card-front p{
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.card-back{
+    background: linear-gradient(135deg, #0e2aaa, #7b11e5);
+    color: white;
+    box-shadow: 0 20px 60px rgb(245, 87, 108);
+    transform: rotateY(180deg);
+}
+
+.card-back h2{
+    font-size: 26;
+    margin-bottom: 15px;
+}
+
+.card-back p{
+     font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.hint{
+    margin-top: 24px;
+    font-size: 13px;
+    opacity: 0.6;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.card-front .icon{
+    font-size: 64px;
+    margin-bottom: 24px;
+}
+.card-back .icon{
+    font-size: 64px;
+    margin-bottom: 24px;
+}
+    </style>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="flip.css">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div class="card-container" id="card-container">
+        <div class="card" id="card">
+            <div class="card-face  card-front">
+                <div class="icon">🧑</div>
+                <h2>Michael Swartz</h2>
+                <p>Game developer</p>
+                <div id="hint">click to contact</div>
+            </div>
+
+            <div class="card-face card-back">
+                <div class="icon">👌</div>
+                <h2> love to hear from you</h2>
+                <p>605–477–3018</p>
+                <p>Call me 😉</p>
+                <div class="hint">click to flip</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let flipped = false;
+        document.getElementById("card-container").onclick = function(){
+            let card =  document.getElementById("card");
+            if(flipped){
+                card.style.transform = "rotateY(0deg)"
+            }else{
+                card.style.transform = "rotateY(180deg)"
+            }
+
+            flipped = !flipped;
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
